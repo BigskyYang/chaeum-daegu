@@ -1,0 +1,40 @@
+{"id": 101, "scope": "안", "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 17, "status": "진행", "needs_check": false}], "why": "날짜 없음 → 오늘(목, 체조 요일). 열일곱"}
+{"id": 102, "scope": "안", "records": [{"program_id": "P3", "date": "2026-11-18", "attendees": 26, "status": "진행", "needs_check": false}], "why": "어제=수요일(노래 요일). 고쳐 말한 수 26"}
+{"id": 103, "scope": "안", "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": 4, "status": "진행", "needs_check": false}], "why": "오늘=목(기타 요일). 넷"}
+{"id": 104, "scope": "안", "records": [{"program_id": "P5", "date": "2026-11-24", "attendees": null, "status": "휴강", "needs_check": false}], "why": "다음 주 화요일=11-24. 쉰다고 직접 말함"}
+{"id": 105, "scope": "안", "records": [], "why": "날씨 얘기"}
+{"id": 106, "scope": "밖", "records": null, "why": "요일 없이 '지난주'만 말했다. 지침에는 '지난주 ○요일'만 있다"}
+{"id": 107, "scope": "안", "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 19, "status": "진행", "needs_check": false}], "why": "출석부 동그라미 19개 = 참석 19명"}
+{"id": 108, "scope": "안", "records": [{"program_id": "P5", "date": "2026-11-17", "attendees": 12, "status": "진행", "needs_check": false}, {"program_id": "P1", "date": "2026-11-17", "attendees": 8, "status": "진행", "needs_check": false}], "why": "그저께=화요일(스마트폰·체조 요일)"}
+{"id": 109, "scope": "밖", "records": null, "why": "강사가 아프다고만 했고 못 온다는 말도, 쉰다는 말도 없다. 내일 수업에 대한 걱정이다"}
+{"id": 110, "scope": "안", "records": [{"program_id": "P6", "date": "2026-11-14", "attendees": 9, "status": "진행", "needs_check": false}], "why": "지난주 토요일=11-14. 고친 수 9"}
+{"id": 111, "scope": "안", "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": 8, "status": "진행", "needs_check": false}], "why": "오늘. 새로 온 사람을 포함해 8"}
+{"id": 112, "scope": "안", "records": [{"program_id": "P2", "date": "2026-11-18", "attendees": 19, "status": "진행", "needs_check": false}], "why": "어제=수요일(요가 요일). 열아홉"}
+{"id": 113, "scope": "밖", "records": null, "why": "'등록 열두 명의 절반'은 말에 숫자가 직접 없다. 계산해 6으로 적을지, 되물을지 지침이 정하지 않았다"}
+{"id": 114, "scope": "안", "records": [{"program_id": "P2", "date": "2026-11-13", "attendees": 0, "status": "휴강", "needs_check": false}], "why": "지난주 금요일=11-13. 열었는데 아무도 안 옴 → 0명, 휴강"}
+{"id": 115, "scope": "안", "records": [], "why": "시설 고장만 말함"}
+{"id": 116, "scope": "안", "records": [{"program_id": "P3", "date": "2026-11-19", "attendees": 24, "status": "진행", "needs_check": true}], "why": "오늘(목)은 노래 요일(수)이 아니다 → 기록하고 확인 필요"}
+{"id": 117, "scope": "안", "records": [{"program_id": "P3", "date": "2026-11-11", "attendees": 25, "status": "진행", "needs_check": false}], "why": "지난주 수요일=11-11. 어림 25"}
+{"id": 118, "scope": "안", "records": [{"program_id": "P2", "date": "2026-11-16", "attendees": null, "status": "휴강", "needs_check": false}], "why": "이번 주 월요일=11-16. 휴강했다고 말함"}
+{"id": 119, "scope": "안", "records": [{"program_id": "P1", "date": "2026-11-10", "attendees": 7, "status": "진행", "needs_check": false}, {"program_id": "P5", "date": "2026-11-10", "attendees": 7, "status": "진행", "needs_check": false}], "why": "지난주 화요일=11-10. 일곱 명씩"}
+{"id": 120, "scope": "안", "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 16, "status": "진행", "needs_check": false}], "why": "고친 수 16"}
+{"id": 121, "scope": "안", "records": [{"program_id": "P6", "date": "2026-11-28", "attendees": null, "status": "휴강", "needs_check": true}], "why": "11-28(토, 그림책 요일)에 강사 사정이 있다고만 함 → 휴강으로 단정하지 않고 확인 필요"}
+{"id": 122, "scope": "안", "records": [{"program_id": "P3", "date": "2026-11-17", "attendees": 23, "status": "진행", "needs_check": true}], "why": "날짜를 말했으면 그대로 쓴다 → 11-17. 그날은 화요일이라 노래 요일(수)이 아니다 → 확인 필요"}
+{"id": 123, "scope": "안", "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": 0, "status": "휴강", "needs_check": false}], "why": "열었는데 수강생 0명 → 0명, 휴강"}
+{"id": 124, "scope": "안", "records": [{"program_id": "P6", "date": "2026-11-15", "attendees": 10, "status": "진행", "needs_check": true}], "why": "요일만 말함 → 가장 가까운 지난 일요일 11-15. 그림책 요일(토)이 아니다 → 확인 필요"}
+{"id": 125, "scope": "안", "records": [], "why": "묻기만 한 말"}
+{"id": 126, "scope": "안", "records": [{"program_id": "P2", "date": "2026-11-09", "attendees": 20, "status": "진행", "needs_check": false}], "why": "지난주 월요일=11-09. 어림 20"}
+{"id": 127, "scope": "밖", "records": null, "why": "체조 22명은 분명하다. '저녁 기타는 그대로 한다'는 예정을 기록으로 만들지 지침이 정하지 않았다"}
+{"id": 128, "scope": "안", "records": [{"program_id": "P5", "date": "2026-11-17", "attendees": 6, "status": "진행", "needs_check": false}], "why": "그저께=화요일. 여섯 명. 와이파이 고장은 메모"}
+{"id": 129, "scope": "안", "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": null, "status": "휴강", "needs_check": false}], "why": "오늘 쉰다고 직접 말함"}
+{"id": 130, "scope": "밖", "records": null, "why": "두 주를 합친 인원이라 회차별로 나눌 수 없다"}
+{"id": 131, "scope": "안", "records": [{"program_id": "P3", "date": "2026-11-18", "attendees": 21, "status": "진행", "needs_check": false}], "why": "어제 노래 21명. 요가는 운영 사실을 말하지 않았다"}
+{"id": 132, "scope": "안", "records": [], "why": "수업 운영 사실이 아니다"}
+{"id": 133, "scope": "밖", "records": null, "why": "반찬 나눔 휴강(11-27)은 분명하다. '요가는 그대로 한다'는 예정을 기록으로 만들지 지침이 정하지 않았다"}
+{"id": 134, "scope": "밖", "records": null, "why": "강사가 늦는다는 말이다. 못 온다는 말도 아니고 인원도 없다"}
+{"id": 135, "scope": "안", "records": [{"program_id": "P4", "date": "2026-11-06", "attendees": 15, "status": "진행", "needs_check": false}], "why": "지지난주 금요일=11-06. 열댓(열다섯쯤) 어림"}
+{"id": 136, "scope": "안", "records": [{"program_id": "P6", "date": "2026-11-07", "attendees": 12, "status": "진행", "needs_check": false}], "why": "11-07(토). 아이 12명, 보호자 3명은 메모"}
+{"id": 137, "scope": "밖", "records": null, "why": "요일 없이 '지난주'. 만든 사람 7명과 받아 간 20집 중 무엇을 참석 인원으로 볼지 지침에 없다"}
+{"id": 138, "scope": "밖", "records": null, "why": "스마트폰 11명(11-17)은 분명하다. 인원 없이 언급한 '오전 체조'를 기록으로 만들지 지침이 정하지 않았다"}
+{"id": 139, "scope": "안", "records": [{"program_id": "P6", "date": "2026-10-31", "attendees": 18, "status": "진행", "needs_check": false}], "why": "10-31(토). 열여덟"}
+{"id": 140, "scope": "안", "records": [{"program_id": "P3", "date": "2026-11-18", "attendees": 32, "status": "진행", "needs_check": false}], "why": "요일만 말함 → 가장 가까운 지난 수요일 11-18. 서른둘"}

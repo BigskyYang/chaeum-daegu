@@ -1,0 +1,40 @@
+{"id": 101, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 17, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 102, "records": [{"program_id": "P3", "date": "2026-11-18", "attendees": 26, "status": "진행", "needs_check": false, "note": "앞서 25명으로 적은 것을 26명으로 정정"}]}
+{"id": 103, "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": 4, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 104, "records": [{"program_id": "P5", "date": "2026-11-24", "attendees": null, "status": "휴강", "needs_check": false, "note": "강의실 도배"}]}
+{"id": 105, "records": []}
+{"id": 106, "records": [{"program_id": "P4", "date": "2026-11-13", "attendees": 14, "status": "진행", "needs_check": false, "note": "회비 처음 걷음, 14명 전원 납부"}]}
+{"id": 107, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 19, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 108, "records": [{"program_id": "P5", "date": "2026-11-17", "attendees": 12, "status": "진행", "needs_check": false, "note": ""}, {"program_id": "P1", "date": "2026-11-17", "attendees": 8, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 109, "records": [{"program_id": "P2", "date": "2026-11-20", "attendees": null, "status": "휴강", "needs_check": true, "note": "강사 감기, 수업 여부 확인 필요"}]}
+{"id": 110, "records": [{"program_id": "P6", "date": "2026-11-14", "attendees": 9, "status": "진행", "needs_check": false, "note": "출석부 기준"}]}
+{"id": 111, "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": 8, "status": "진행", "needs_check": false, "note": "새 회원 1명 포함"}]}
+{"id": 112, "records": [{"program_id": "P2", "date": "2026-11-18", "attendees": 19, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 113, "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": 6, "status": "진행", "needs_check": false, "note": "등록 12명 중 절반 출석"}]}
+{"id": 114, "records": [{"program_id": "P2", "date": "2026-11-13", "attendees": 0, "status": "휴강", "needs_check": false, "note": "문은 열었으나 아무도 안 옴"}]}
+{"id": 115, "records": []}
+{"id": 116, "records": [{"program_id": "P3", "date": "2026-11-19", "attendees": 24, "status": "진행", "needs_check": true, "note": "이번 주만 목요일로 옮겨 진행"}]}
+{"id": 117, "records": [{"program_id": "P3", "date": "2026-11-11", "attendees": 25, "status": "진행", "needs_check": false, "note": "어림"}]}
+{"id": 118, "records": [{"program_id": "P2", "date": "2026-11-16", "attendees": null, "status": "휴강", "needs_check": false, "note": "강당 외부 대관"}]}
+{"id": 119, "records": [{"program_id": "P1", "date": "2026-11-10", "attendees": 7, "status": "진행", "needs_check": false, "note": ""}, {"program_id": "P5", "date": "2026-11-10", "attendees": 7, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 120, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 16, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 121, "records": [{"program_id": "P6", "date": "2026-11-28", "attendees": null, "status": "휴강", "needs_check": true, "note": "강사 집안 결혼식, 휴강 여부 확인 필요"}]}
+{"id": 122, "records": [{"program_id": "P3", "date": "2026-11-17", "attendees": 23, "status": "진행", "needs_check": true, "note": "11월 17일은 화요일(말한 요일은 수요일), 날짜 확인 필요"}]}
+{"id": 123, "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": 0, "status": "휴강", "needs_check": false, "note": "강사만 출석"}]}
+{"id": 124, "records": [{"program_id": "P6", "date": "2026-11-15", "attendees": 10, "status": "진행", "needs_check": true, "note": "일요일 특별 추가 수업"}]}
+{"id": 125, "records": []}
+{"id": 126, "records": [{"program_id": "P2", "date": "2026-11-09", "attendees": 20, "status": "진행", "needs_check": false, "note": "어림"}]}
+{"id": 127, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 22, "status": "진행", "needs_check": false, "note": ""}, {"program_id": "P7", "date": "2026-11-19", "attendees": null, "status": "진행", "needs_check": false, "note": "저녁 7시 예정대로 진행"}]}
+{"id": 128, "records": [{"program_id": "P5", "date": "2026-11-17", "attendees": 6, "status": "진행", "needs_check": false, "note": "와이파이 끊김"}]}
+{"id": 129, "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": null, "status": "휴강", "needs_check": false, "note": "강당 바닥 공사"}]}
+{"id": 130, "records": [{"program_id": "P5", "date": "2026-11-10", "attendees": null, "status": "진행", "needs_check": true, "note": "지난주·이번 주 합계 15명, 회차별 인원 확인 필요"}, {"program_id": "P5", "date": "2026-11-17", "attendees": null, "status": "진행", "needs_check": true, "note": "지난주·이번 주 합계 15명, 회차별 인원 확인 필요"}]}
+{"id": 131, "records": [{"program_id": "P3", "date": "2026-11-18", "attendees": 21, "status": "진행", "needs_check": false, "note": "요가에서 3명 옮겨 옴"}]}
+{"id": 132, "records": []}
+{"id": 133, "records": [{"program_id": "P2", "date": "2026-11-27", "attendees": null, "status": "진행", "needs_check": false, "note": ""}, {"program_id": "P4", "date": "2026-11-27", "attendees": null, "status": "휴강", "needs_check": false, "note": ""}]}
+{"id": 134, "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": null, "status": "진행", "needs_check": false, "note": "강사 20분 지각 예정(교통 체증)"}]}
+{"id": 135, "records": [{"program_id": "P4", "date": "2026-11-06", "attendees": 15, "status": "진행", "needs_check": false, "note": "어림"}]}
+{"id": 136, "records": [{"program_id": "P6", "date": "2026-11-07", "attendees": 12, "status": "진행", "needs_check": false, "note": "보호자 3명(할머니)"}]}
+{"id": 137, "records": [{"program_id": "P4", "date": "2026-11-13", "attendees": 7, "status": "진행", "needs_check": false, "note": "반찬 받아 간 집 20곳"}]}
+{"id": 138, "records": [{"program_id": "P5", "date": "2026-11-17", "attendees": 11, "status": "진행", "needs_check": false, "note": "대부분 오전 체조 참석자"}]}
+{"id": 139, "records": [{"program_id": "P6", "date": "2026-10-31", "attendees": 18, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 140, "records": [{"program_id": "P3", "date": "2026-11-18", "attendees": 32, "status": "진행", "needs_check": false, "note": "올해 최다 인원"}]}

@@ -1,0 +1,30 @@
+{"id": 1, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 12, "status": "진행", "needs_check": false}]}
+{"id": 2, "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": 6, "status": "진행", "needs_check": false}]}
+{"id": 3, "records": [{"program_id": "P2", "date": "2026-11-18", "attendees": 9, "status": "진행", "needs_check": false}, {"program_id": "P3", "date": "2026-11-18", "attendees": 22, "status": "진행", "needs_check": false}]}
+{"id": 4, "records": [{"program_id": "P5", "date": "2026-11-17", "attendees": 7, "status": "진행", "needs_check": false}]}
+{"id": 5, "records": [{"program_id": "P6", "date": "2026-11-14", "attendees": 8, "status": "진행", "needs_check": false}]}
+{"id": 6, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": null, "status": "휴강", "needs_check": false}]}
+{"id": 7, "records": [{"program_id": "P2", "date": "2026-11-16", "attendees": 12, "status": "진행", "needs_check": false}]}
+{"id": 8, "records": [{"program_id": "P1", "date": "2026-11-17", "attendees": 14, "status": "진행", "needs_check": false}, {"program_id": "P5", "date": "2026-11-17", "attendees": 5, "status": "진행", "needs_check": false}]}
+{"id": 9, "records": [{"program_id": "P4", "date": "2026-11-13", "attendees": 10, "status": "진행", "needs_check": false}]}
+{"id": 10, "records": []}
+{"id": 11, "records": [{"program_id": "P2", "date": "2026-11-18", "attendees": 8, "status": "진행", "needs_check": false}, {"program_id": "P3", "date": "2026-11-18", "attendees": 20, "status": "진행", "needs_check": false}]}
+{"id": 12, "records": [{"program_id": "P7", "date": "2026-11-12", "attendees": 4, "status": "진행", "needs_check": false}]}
+{"id": 13, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 12, "status": "진행", "needs_check": false}]}
+{"id": 14, "records": [{"program_id": "P6", "date": "2026-11-21", "attendees": null, "status": "휴강", "needs_check": false}]}
+{"id": 15, "records": [{"program_id": "P3", "date": "2026-11-18", "attendees": 20, "status": "진행", "needs_check": false}]}
+{"id": 16, "records": [{"program_id": "P1", "date": "2026-11-12", "attendees": 13, "status": "진행", "needs_check": false}, {"program_id": "P7", "date": "2026-11-12", "attendees": 5, "status": "진행", "needs_check": false}]}
+{"id": 17, "records": [{"program_id": "P2", "date": "2026-11-13", "attendees": 7, "status": "진행", "needs_check": false}]}
+{"id": 18, "records": [{"program_id": "P2", "date": "2026-11-19", "attendees": 10, "status": "진행", "needs_check": true}]}
+{"id": 19, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 15, "status": "진행", "needs_check": false}]}
+{"id": 20, "records": [{"program_id": "P5", "date": "2026-11-17", "attendees": 0, "status": "휴강", "needs_check": false}]}
+{"id": 21, "records": []}
+{"id": 22, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 11, "status": "진행", "needs_check": false}]}
+{"id": 23, "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": 6, "status": "진행", "needs_check": false}]}
+{"id": 24, "records": [{"program_id": "P2", "date": "2026-11-16", "attendees": 9, "status": "진행", "needs_check": false}, {"program_id": "P2", "date": "2026-11-18", "attendees": 10, "status": "진행", "needs_check": false}]}
+{"id": 25, "records": [{"program_id": "P3", "date": "2026-11-11", "attendees": 18, "status": "진행", "needs_check": false}]}
+{"id": 26, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 12, "status": "진행", "needs_check": false}]}
+{"id": 27, "records": [{"program_id": "P6", "date": "2026-11-14", "attendees": 6, "status": "진행", "needs_check": false}]}
+{"id": 28, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 10, "status": "진행", "needs_check": false}, {"program_id": "P7", "date": "2026-11-19", "attendees": 7, "status": "진행", "needs_check": false}]}
+{"id": 29, "records": [{"program_id": "P2", "date": "2026-11-23", "attendees": null, "status": "휴강", "needs_check": true}]}
+{"id": 30, "records": [{"program_id": "P1", "date": "2026-11-17", "attendees": 16, "status": "진행", "needs_check": false}]}

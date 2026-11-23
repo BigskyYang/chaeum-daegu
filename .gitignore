@@ -1,0 +1,27 @@
+# 인증키
+.env
+
+# 원자료: 강좌 소개글·강사 이름·연락처가 들어 있어 올리지 않음(작업 컴퓨터에만 둠)
+data/
+
+# 로컬 보관(옛 판, 작업 기록) - 저장소에 올리지 않음
+_보관/
+_workspace/
+
+# 만들어지는 것
+__pycache__/
+*.pyc
+시제품/app/node_modules/
+시제품/app/dist/
+
+# codex 검토 실행 때 생기는 것(scripts/codex_review.sh)
+reviews/*/bundle/
+reviews/*/log_r*.txt
+
+# 팀 한글 양식(개인정보·서명) 등
+*.hwp
+*.hwpx
+*.zip
+~$*
+.DS_Store
+Thumbs.db

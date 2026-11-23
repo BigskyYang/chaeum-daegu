@@ -1,0 +1,30 @@
+{"id": 1, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 12, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 2, "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": 6, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 3, "records": [{"program_id": "P2", "date": "2026-11-18", "attendees": 9, "status": "진행", "needs_check": false, "note": ""}, {"program_id": "P3", "date": "2026-11-18", "attendees": 22, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 4, "records": [{"program_id": "P5", "date": "2026-11-17", "attendees": 7, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 5, "records": [{"program_id": "P6", "date": "2026-11-14", "attendees": 8, "status": "진행", "needs_check": false, "note": "보호자 5명"}]}
+{"id": 6, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": null, "status": "휴강", "needs_check": false, "note": "강사 아파서 휴강"}]}
+{"id": 7, "records": [{"program_id": "P2", "date": "2026-11-16", "attendees": 12, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 8, "records": [{"program_id": "P1", "date": "2026-11-17", "attendees": 14, "status": "진행", "needs_check": false, "note": ""}, {"program_id": "P5", "date": "2026-11-17", "attendees": 5, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 9, "records": [{"program_id": "P4", "date": "2026-11-13", "attendees": 10, "status": "진행", "needs_check": false, "note": "재료비 32,000원"}]}
+{"id": 10, "records": []}
+{"id": 11, "records": [{"program_id": "P2", "date": "2026-11-18", "attendees": 8, "status": "진행", "needs_check": false, "note": ""}, {"program_id": "P3", "date": "2026-11-18", "attendees": 20, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 12, "records": [{"program_id": "P7", "date": "2026-11-12", "attendees": 4, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 13, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 12, "status": "진행", "needs_check": false, "note": "새 회원 2명"}]}
+{"id": 14, "records": [{"program_id": "P6", "date": "2026-11-21", "attendees": null, "status": "휴강", "needs_check": false, "note": "행사로 휴강"}]}
+{"id": 15, "records": [{"program_id": "P3", "date": "2026-11-18", "attendees": 20, "status": "진행", "needs_check": false, "note": "어림"}]}
+{"id": 16, "records": [{"program_id": "P1", "date": "2026-11-12", "attendees": 13, "status": "진행", "needs_check": false, "note": ""}, {"program_id": "P7", "date": "2026-11-12", "attendees": 5, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 17, "records": [{"program_id": "P2", "date": "2026-11-13", "attendees": 7, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 18, "records": [{"program_id": "P2", "date": "2026-11-19", "attendees": 10, "status": "진행", "needs_check": true, "note": ""}]}
+{"id": 19, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 15, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 20, "records": [{"program_id": "P5", "date": "2026-11-17", "attendees": 0, "status": "휴강", "needs_check": false, "note": ""}]}
+{"id": 21, "records": []}
+{"id": 22, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 11, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 23, "records": [{"program_id": "P7", "date": "2026-11-19", "attendees": 6, "status": "진행", "needs_check": false, "note": "1명은 다음 주부터 참석 예정"}]}
+{"id": 24, "records": [{"program_id": "P2", "date": "2026-11-16", "attendees": 9, "status": "진행", "needs_check": false, "note": ""}, {"program_id": "P2", "date": "2026-11-18", "attendees": 10, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 25, "records": [{"program_id": "P3", "date": "2026-11-11", "attendees": 18, "status": "진행", "needs_check": false, "note": "간식비 15,000원"}]}
+{"id": 26, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 12, "status": "진행", "needs_check": false, "note": "2층 형광등 1개 나감"}]}
+{"id": 27, "records": [{"program_id": "P6", "date": "2026-11-14", "attendees": 6, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 28, "records": [{"program_id": "P1", "date": "2026-11-19", "attendees": 10, "status": "진행", "needs_check": false, "note": ""}, {"program_id": "P7", "date": "2026-11-19", "attendees": 7, "status": "진행", "needs_check": false, "note": ""}]}
+{"id": 29, "records": [{"program_id": "P2", "date": "2026-11-23", "attendees": null, "status": "휴강", "needs_check": false, "note": "강사 불참 예정"}]}
+{"id": 30, "records": [{"program_id": "P1", "date": "2026-11-17", "attendees": 16, "status": "진행", "needs_check": false, "note": ""}]}
