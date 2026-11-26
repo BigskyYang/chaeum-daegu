@@ -58,7 +58,7 @@ function Reply({ q, dispatch }: { q: M.Question; dispatch: Dispatch<Action> }) {
       <>
         <Chips
           label="인원 고르기"
-          items={[...q.options.map((o, i) => ({ label: o, strong: i === 0, onPick: () => send(o) })), { label: M.DIRECT, onPick: () => setDirect(!direct) }]}
+          items={[...q.options.map((o) => ({ label: o, onPick: () => send(o) })), { label: M.DIRECT, onPick: () => setDirect(!direct) }]}
         />
         {direct && (
           <form
@@ -99,7 +99,7 @@ function Reply({ q, dispatch }: { q: M.Question; dispatch: Dispatch<Action> }) {
   return <Chips items={q.options.map((o) => ({ label: o, quiet: o === M.SKIP || o === '없어요', onPick: () => send(o) }))} />
 }
 
-/** 한 일정에 대해 똑똑이 묻고 운영자가 답한 대화 */
+/** 한 일정에 대해 채움이 묻고 운영자가 답한 대화 */
 export function CheckThread({ state, dispatch }: Props) {
   const { demo, ui } = state
   const c = ui.check
@@ -310,7 +310,7 @@ export function Today({ state, dispatch }: Props) {
         </label>
       </header>
       <div className="split">
-        <section className="chatcol" aria-label="똑똑과의 대화">
+        <section className="chatcol" aria-label="채움과의 대화">
           <Thread>
             <SavedTurns state={state} />
             {ui.check ? (

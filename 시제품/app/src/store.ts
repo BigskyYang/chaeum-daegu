@@ -6,11 +6,37 @@ import * as R from './report'
 /** 조사 자료에서 온 추천 근거, 팀이 정한 한 달 예시 기록, 언어모델이 미리 쓴 10월 보고서 초안 */
 export const EVIDENCE = data.evidence as M.Evidence
 export const SEED = data.records as M.SeedRecord[]
-export const DRAFT = R.parseDraft(data.report.draft)
 
-const STORAGE_KEY = 'chaeum-demo-v4'
+/** 초안 하나. 같은 한 달 기록으로 서식마다 다른 초안이 나온다 */
+export interface FormDraft {
+  id: string
+  name: string
+  /** 받는 곳 */
+  to: string
+  /** 대상 사업 */
+  project: string
+  /** 근거 서식 */
+  basis: string
+  /** 'form'은 실제 서식의 활동 칸을 채운 초안, 'free'는 정해진 서식이 없는 월간 운영 실적 보고 */
+  kind: 'form' | 'free'
+  blocks: R.Block[]
+}
 
-/** 시연에서 고를 수 있는 '지금 시각'. 프로그램이 끝난 뒤에 똑똑이 묻는 것을 보여 준다. */
+/**
+ * 고를 수 있는 초안. 앞의 셋은 언어모델이 실제 서식의 활동 칸을 채운 것(시제품/서식별초안), 마지막은 서식이 없는 월간 운영 실적 보고다.
+ * 문단 id는 서식마다 다르게 붙여, 확인한 곳과 고친 글이 서식끼리 섞이지 않게 한다.
+ */
+export const FORMS: FormDraft[] = [
+  ...data.report.forms.map((f): FormDraft => ({ id: f.id, name: f.name, to: f.to, project: f.project, basis: f.basis, kind: 'form', blocks: R.parseDraft(f.draft, f.id + '-') })),
+  { id: 'monthly', name: '운영 실적 보고', to: '구청', project: '전체 사업', basis: '정해진 서식 없음', kind: 'free', blocks: R.parseDraft(data.report.draft) },
+]
+export const formOf = (id: string): FormDraft => FORMS.find((f) => f.id === id) ?? FORMS[0]
+/** 서식이 없는 월간 운영 실적 보고의 초안 */
+export const DRAFT = formOf('monthly').blocks
+
+const STORAGE_KEY = 'chaeum-demo-v5'
+
+/** 시연에서 고를 수 있는 '지금 시각'. 프로그램이 끝난 뒤에 채움이 묻는 것을 보여 준다. */
 export const CLOCKS = [
   { value: '11:10', label: '오전 11:10' },
   { value: '17:10', label: '오후 5:10' },
@@ -33,10 +59,13 @@ export interface ReportUi {
   open: boolean
   /** 초안을 열 때 운영자가 한 말 */
   ask: string
+  /** 지금 보고 있는 초안(서식)의 id */
+  form: string
   decisions: Record<string, R.Decision>
   edits: Record<string, string>
   editing: string | null
-  done: boolean
+  /** 확인을 마친 초안의 id */
+  finished: string[]
 }
 
 export interface UiState {
@@ -87,6 +116,7 @@ export type Action =
   | { type: 'cancelDraft' }
   | { type: 'openReport'; ask: string }
   | { type: 'closeReport' }
+  | { type: 'pickForm'; id: string }
   | { type: 'decideSpot'; id: string; decision: R.Decision }
   | { type: 'editSpot'; id: string }
   | { type: 'saveEdit'; id: string; text: string }
@@ -95,7 +125,7 @@ export type Action =
   | { type: 'flash'; text: string }
   | { type: 'reset' }
 
-const freshReport = (): ReportUi => ({ open: false, ask: '', decisions: {}, edits: {}, editing: null, done: false })
+const freshReport = (): ReportUi => ({ open: false, ask: '', form: FORMS[0].id, decisions: {}, edits: {}, editing: null, finished: [] })
 
 const freshUi = (): UiState => ({
   tab: 0,
@@ -113,7 +143,7 @@ const freshUi = (): UiState => ({
   flash: null,
 })
 
-/** 답하고 있는 일정이 없으면, 지금 물어야 하는 일정 가운데 첫째를 연다(똑똑이 먼저 묻는다). */
+/** 답하고 있는 일정이 없으면, 지금 물어야 하는 일정 가운데 첫째를 연다(채움이 먼저 묻는다). */
 function withCheck(state: AppState): AppState {
   if (state.ui.check) return state
   const due = M.dueSessions(state.demo, state.ui.now)[0]
@@ -126,15 +156,18 @@ function say(state: AppState, text: string): AppState {
   return { ...state, ui: { ...state.ui, flash: { text, n: (state.ui.flash?.n ?? 0) + 1 } } }
 }
 
-/** 보고서 초안 확인 상태: 표 숫자 대조와 확인할 곳 */
-export function reportStatus(state: AppState) {
+/** 보고서 초안 확인 상태: 숫자 대조와 확인할 곳. 지금 고른 서식의 초안을 본다 */
+export function reportStatus(state: AppState, formId = state.ui.report.form) {
+  const form = formOf(formId)
   const s = M.summary(state.demo, M.REPORT_MONTH)
-  const cmp = R.compareDraft(DRAFT, s)
-  const spots = R.reviewSpots(DRAFT)
+  // 서식이 없는 월간 보고는 표를 칸마다 맞추고, 서식별 초안은 글과 표에 나온 횟수·인원이 집계에 있는 값인지 본다
+  const cmp = form.kind === 'free' ? R.compareDraft(form.blocks, s) : R.checkNumbers(form.blocks, s)
+  const spots = form.kind === 'free' ? R.reviewSpots(form.blocks) : R.formSpots(form.blocks)
   const left = spots.filter((x) => !state.ui.report.decisions[x.id])
   // 초안은 처음 10월 기록으로 쓴 것이다. 기록이 조금이라도 바뀌면(사유·메모 포함) 이 초안으로는 확인을 끝낼 수 없다
   const stale = reportBasis(state.demo) !== DRAFT_BASIS
-  return { summary: s, ...cmp, spots, left, stale, ready: !stale && cmp.wrong.length === 0 && left.length === 0 }
+  const done = state.ui.report.finished.includes(form.id)
+  return { form, summary: s, ...cmp, spots, left, stale, done, ready: !stale && cmp.wrong.length === 0 && left.length === 0 }
 }
 
 function saveLine(state: AppState, input: M.RecordInput): AppState {
@@ -239,6 +272,8 @@ function step(state: AppState, a: Action): AppState {
       return { demo, ui: { ...ui, tab: 1, report: { ...rep, open: true, ask: a.ask } } }
     case 'closeReport':
       return { demo, ui: { ...ui, report: { ...rep, open: false, editing: null } } }
+    case 'pickForm':
+      return { demo, ui: { ...ui, report: { ...rep, form: formOf(a.id).id, editing: null } } }
     case 'decideSpot':
       return { demo, ui: { ...ui, report: { ...rep, decisions: { ...rep.decisions, [a.id]: a.decision }, editing: null } } }
     case 'editSpot':
@@ -253,9 +288,9 @@ function step(state: AppState, a: Action): AppState {
     case 'finishReport': {
       const st = reportStatus(state)
       if (st.stale) throw new M.DemoError('초안을 쓴 뒤에 10월 기록이 바뀌어 이 초안으로는 확인을 끝낼 수 없어요.')
-      if (st.wrong.length) throw new M.DemoError('표의 숫자가 지금 집계와 달라요.')
+      if (st.wrong.length) throw new M.DemoError(st.form.kind === 'free' ? '표의 숫자가 지금 집계와 달라요.' : '초안의 숫자가 지금 집계와 달라요.')
       if (st.left.length) throw new M.DemoError(`확인할 곳이 ${st.left.length}곳 남았어요.`)
-      return say({ demo, ui: { ...ui, report: { ...rep, done: true, editing: null } } }, '확인을 마쳤어요.')
+      return say({ demo, ui: { ...ui, report: { ...rep, finished: [...rep.finished.filter((x) => x !== st.form.id), st.form.id], editing: null } } }, '확인을 마쳤어요.')
     }
     case 'flash':
       return say(state, a.text)
@@ -280,8 +315,8 @@ export function reducer(state: AppState, a: Action): AppState {
     // 10월 기록이 바뀌면 그 전에 한 보고서 확인(완료, 확인할 곳의 선택, 고친 글)을 모두 무른다
     if (next.demo !== state.demo && reportBasis(next.demo) !== reportBasis(state.demo)) {
       const r = next.ui.report
-      const had = r.done || Object.keys(r.decisions).length > 0
-      const cleared = { ...next, ui: { ...next.ui, report: { ...r, done: false, decisions: {}, edits: {}, editing: null } } }
+      const had = r.finished.length > 0 || Object.keys(r.decisions).length > 0
+      const cleared = { ...next, ui: { ...next.ui, report: { ...r, finished: [], decisions: {}, edits: {}, editing: null } } }
       return had ? say(cleared, '기록이 바뀌어 보고서 확인을 다시 해야 해요.') : cleared
     }
     return next
@@ -304,6 +339,7 @@ export function shotState(name: string): AppState | null {
   else if (name === 'confirm') run(open, { type: 'answer', value: '네, 끝났어요' }, { type: 'answer', value: '14명' }, { type: 'answer', value: '재료가 모자랐어요' }, { type: 'answer', value: '모나카 껍질' })
   else if (name === 'month') run({ type: 'tab', tab: 1 })
   else if (name === 'report') run({ type: 'openReport', ask: '27일 건은 빼고 보고서 초안 써 줘' })
+  else if (name.startsWith('report-') && FORMS.some((f) => f.id === name.slice(7))) run({ type: 'openReport', ask: '27일 건은 빼고 보고서 초안 써 줘' }, { type: 'pickForm', id: name.slice(7) })
   else if (name === 'planner') run({ type: 'tab', tab: 2 }, { type: 'slot', slot: { room: '문화강좌실', day: 5, time: 1 } })
   else if (name === 'request') {
     run({ type: 'tab', tab: 2 }, { type: 'slot', slot: { room: '문화강좌실', day: 5, time: 1 } }, { type: 'choose', id: 'child' }, { type: 'request', people: '10', note: '' })
@@ -330,7 +366,8 @@ function load(): AppState {
       const saved = JSON.parse(raw) as Saved4
       if (saved.demo && Array.isArray(saved.demo.journal) && Array.isArray(saved.demo.bookings) && Array.isArray(saved.demo.requests)) {
         const ui = freshUi()
-        const report = saved.report && typeof saved.report.decisions === 'object' ? { ...saved.report, editing: null } : ui.report
+        const ok = saved.report && typeof saved.report.decisions === 'object' && Array.isArray(saved.report.finished) && FORMS.some((f) => f.id === saved.report?.form)
+        const report = saved.report && ok ? { ...saved.report, editing: null } : ui.report
         return withCheck({ demo: saved.demo, ui: { ...ui, tab: saved.tab ?? 0, now: saved.now ?? ui.now, room: saved.room ?? ui.room, report } })
       }
     }

@@ -1,5 +1,5 @@
 /**
- * 똑똑 화면 시제품의 규칙. 화면과 분리해 두고 테스트한다.
+ * 채움 화면 시제품의 규칙. 화면과 분리해 두고 테스트한다.
  * 실제 AI, 기관 전송, 예약 시스템은 연결하지 않았다. 모든 함수는 상태를 받아 새 상태를 돌려준다(원래 상태를 고치지 않는다).
  */
 
@@ -10,7 +10,7 @@ export type Room = (typeof ROOMS)[number]
 export const WEEK_START = '2026-11-16'
 export const TODAY = '2026-11-19'
 export const TODAY_INDEX = 3
-/** 보고서를 쓰는 달. 11월 1일 아침에 똑똑이 10월 기록을 모았다는 장면이다 */
+/** 보고서를 쓰는 달. 11월 1일 아침에 채움이 10월 기록을 모았다는 장면이다 */
 export const REPORT_MONTH = '2026-10'
 export const DAY_NAMES = ['월', '화', '수', '목', '금', '토', '일'] as const
 export const TIMES = ['10:00–12:00', '14:00–16:00', '19:00–21:00'] as const
@@ -24,6 +24,13 @@ export interface Slot {
 export type ProgramKind = '단체 체험' | '주민 정기'
 
 /**
+ * 사업 구분. 보고서는 사업마다 따로 내므로(구청 보조금, 문화재단 지원사업, 조합 자체사업) 일정에 미리 붙여 둔다.
+ * 시제품/월간보고/월간보고_예시.py의 PROJECT와 같다.
+ */
+export const PROJECTS = ['자체사업', '구청 마을공동체 지원사업', '문화재단 생활문화 지원사업'] as const
+export type Project = (typeof PROJECTS)[number]
+
+/**
  * 예시 시설의 프로그램(시제품/월간보고/월간보고_예시.py의 PROGRAMS와 같다).
  * 2026년 11월 20일 대구창의도시재생위크에서 팀원이 해 본 체험을 본떴다. 단체 체험은 센터가 연결한 단체가 예약하고 온다.
  * room이 없으면 시간표의 두 공간 밖(공유부엌)에서 열린다.
@@ -34,8 +41,10 @@ export interface Program {
   /** 말로 남길 때 알아듣는 줄임말 */
   alias: string[]
   kind: ProgramKind
+  /** 이 프로그램을 여는 사업 */
+  project: Project
   start: string
-  /** 끝나는 시각. 똑똑은 끝나고 10분 뒤에 묻는다 */
+  /** 끝나는 시각. 채움은 끝나고 10분 뒤에 묻는다 */
   end: string
   place: string
   room?: Room
@@ -43,10 +52,10 @@ export interface Program {
 }
 
 export const PROGRAMS: Program[] = [
-  { id: 'P1', name: '모나카 만들기 체험', alias: ['모나카'], kind: '단체 체험', start: '10:00', end: '11:00', place: '공유부엌' },
-  { id: 'P2', name: '찹쌀떡 만들기 체험', alias: ['찹쌀떡'], kind: '단체 체험', start: '14:00', end: '15:30', place: '공유부엌' },
-  { id: 'P3', name: '젓가락 받침 만들기', alias: ['젓가락', '받침'], kind: '단체 체험', start: '10:00', end: '11:30', place: '문화강좌실', room: '문화강좌실', time: 0 },
-  { id: 'P4', name: '어르신 제과 모임', alias: ['제과'], kind: '주민 정기', start: '16:00', end: '17:00', place: '공유부엌' },
+  { id: 'P1', name: '모나카 만들기 체험', alias: ['모나카'], kind: '단체 체험', project: '자체사업', start: '10:00', end: '11:00', place: '공유부엌' },
+  { id: 'P2', name: '찹쌀떡 만들기 체험', alias: ['찹쌀떡'], kind: '단체 체험', project: '자체사업', start: '14:00', end: '15:30', place: '공유부엌' },
+  { id: 'P3', name: '젓가락 받침 만들기', alias: ['젓가락', '받침'], kind: '단체 체험', project: '문화재단 생활문화 지원사업', start: '10:00', end: '11:30', place: '문화강좌실', room: '문화강좌실', time: 0 },
+  { id: 'P4', name: '어르신 제과 모임', alias: ['제과'], kind: '주민 정기', project: '구청 마을공동체 지원사업', start: '16:00', end: '17:00', place: '공유부엌' },
 ]
 
 /** 이번 주 일정(예시). 단체 체험에는 예약한 단체와 인원이 있다. */
@@ -118,6 +127,8 @@ export interface JournalRecord {
   note: string
   group?: string
   reserved?: number | null
+  /** 사업 구분. 없으면 프로그램의 사업으로 본다 */
+  project?: string
 }
 
 export interface DemoState {
@@ -139,6 +150,7 @@ export interface SeedRecord {
   참석: string
   '확인 필요': string
   메모: string
+  사업?: string
 }
 
 /** 걸어서 30분 안에 있는 도서관들의 강좌를 합친 신청 현황 */
@@ -177,6 +189,9 @@ export const WEEK_SEED: Omit<JournalRecord, 'id'>[] = [
   { date: '2026-11-17', program: '찹쌀떡 만들기 체험', status: '진행', count: 15, note: '', group: '○○초등학교 돌봄교실', reserved: 16 },
 ]
 
+/** 기록의 사업 구분. 기록에 적혀 있지 않으면 프로그램에 붙여 둔 사업으로 본다 */
+export const projectOf = (r: { program: string; project?: string }): string => r.project ?? PROGRAMS.find((p) => p.name === r.program)?.project ?? '사업 구분 없음'
+
 export function createState(seed: SeedRecord[] = []): DemoState {
   return {
     bookings: [],
@@ -191,6 +206,7 @@ export function createState(seed: SeedRecord[] = []): DemoState {
         note: r.메모 || '',
         ...(r.단체 ? { group: r.단체 } : {}),
         reserved: r.예약 === '' ? null : Number(r.예약),
+        ...(r.사업 ? { project: r.사업 } : {}),
       })),
       ...WEEK_SEED.map((r, i) => ({ ...r, id: 'week' + i })),
     ],
@@ -453,6 +469,16 @@ export interface ProgramRow {
   pending: number
 }
 
+export interface ProjectRow {
+  name: string
+  done: number
+  people: number
+  /** 진행한 활동에 온 단체 수(중복 없이) */
+  groups: number
+  off: number
+  pending: number
+}
+
 export interface Summary {
   rows: JournalRecord[]
   programs: number
@@ -463,6 +489,8 @@ export interface Summary {
   /** 진행한 단체 체험에 온 단체 수(중복 없이) */
   groups: number
   byProgram: ProgramRow[]
+  /** 사업별 합계. 보고서는 사업마다 따로 낸다 */
+  byProject: ProjectRow[]
 }
 
 /** 월간 집계. 합계는 코드가 계산한다. '확인 필요'는 진행 실적에도 휴강에도 넣지 않는다. */
@@ -483,6 +511,19 @@ export function summary(state: DemoState, month: string): Summary {
       pending: mine.filter((r) => r.status === '확인 필요').length,
     }
   })
+  const names = [...PROJECTS.filter((p) => rows.some((r) => projectOf(r) === p)), ...new Set(rows.map(projectOf).filter((p) => !(PROJECTS as readonly string[]).includes(p)))]
+  const byProject = names.map((name) => {
+    const mine = rows.filter((r) => projectOf(r) === name)
+    const d = mine.filter((r) => r.status === '진행')
+    return {
+      name,
+      done: d.length,
+      people: d.reduce((n, r) => n + (r.count ?? 0), 0),
+      groups: new Set(d.filter((r) => r.group).map((r) => r.group)).size,
+      off: mine.filter((r) => r.status === '휴강').length,
+      pending: mine.filter((r) => r.status === '확인 필요').length,
+    }
+  })
   return {
     rows,
     programs: new Set(done.map((r) => r.program)).size,
@@ -492,6 +533,7 @@ export function summary(state: DemoState, month: string): Summary {
     pending: rows.filter((r) => r.status === '확인 필요').length,
     groups: new Set(done.filter((r) => r.group).map((r) => r.group)).size,
     byProgram,
+    byProject,
   }
 }
 
@@ -593,13 +635,13 @@ export function parseUtterance(text: string, now = '23:59'): Draft {
 }
 
 /* ------------------------------------------------------------------ */
-/* 똑똑이 먼저 묻는 흐름                                                 */
-/* 운영자가 문장을 지어내지 않아도 되게, 프로그램이 끝난 뒤 똑똑이 묻고 운영자는 누르거나 짧게 답한다. */
+/* 채움이 먼저 묻는 흐름                                                 */
+/* 운영자가 문장을 지어내지 않아도 되게, 프로그램이 끝난 뒤 채움이 묻고 운영자는 누르거나 짧게 답한다. */
 /* ------------------------------------------------------------------ */
 
 export const minutes = (hhmm: string) => Number(hhmm.slice(0, 2)) * 60 + Number(hhmm.slice(3, 5))
 
-/** 똑똑이 묻는 시각: 끝나고 10분 뒤 */
+/** 채움이 묻는 시각: 끝나고 10분 뒤 */
 export function askTime(p: Program): string {
   const m = minutes(p.end) + 10
   return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0')

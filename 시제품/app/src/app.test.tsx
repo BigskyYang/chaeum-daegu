@@ -9,12 +9,12 @@ import { DRAFT, reducer, reportStatus, shotState } from './store'
 const user = () => userEvent.setup()
 /** 왼쪽 메뉴의 단추 */
 const tab = (name: string) => within(screen.getByRole('navigation', { name: '업무 선택' })).getByRole('button', { name: new RegExp(name) })
-const chat = () => within(screen.getByRole('region', { name: '똑똑과의 대화' }))
+const chat = () => within(screen.getByRole('region', { name: '채움과의 대화' }))
 const preview = () => within(screen.getByRole('region', { name: '이렇게 기록돼요' }))
-const box = () => chat().getByRole('textbox', { name: '똑똑에게 남기기' })
+const box = () => chat().getByRole('textbox', { name: '채움에게 남기기' })
 
-describe('오늘 기록: 똑똑이 묻고 운영자가 누른다', () => {
-  it('첫 화면에서 똑똑이 먼저 묻고, 네 번 누르면 기록이 된다. 이어서 어제 빠진 기록을 묻는다', async () => {
+describe('오늘 기록: 채움이 묻고 운영자가 누른다', () => {
+  it('첫 화면에서 채움이 먼저 묻고, 네 번 누르면 기록이 된다. 이어서 어제 빠진 기록을 묻는다', async () => {
     const u = user()
     render(<App />)
     expect(chat().getByText('방금 체험이 끝났어요.')).toBeTruthy()
@@ -116,6 +116,8 @@ describe('월간 보고와 보고서 초안', () => {
     expect(chat().getAllByText('274').length).toBeGreaterThan(0)
     expect(chat().getByText(/인원이 비어 있어요/)).toBeTruthy()
     await u.click(chat().getByRole('button', { name: '빼고 보고서 쓰기' }))
+    // 초안은 서식을 골라서 본다. 처음에는 지방보조금 실적보고서가 열리므로, 서식이 없는 월간 운영 실적 보고로 바꾼다
+    await u.click(screen.getByRole('tab', { name: /운영 실적 보고/ }))
     const side = within(screen.getByRole('region', { name: '확인할 곳' }))
     expect(side.getByText('27일 건은 빼고 보고서 초안 써 줘')).toBeTruthy()
     expect(side.getByText(/표의 숫자 24개가 월간 집계와 모두 같아요/)).toBeTruthy()
@@ -137,6 +139,8 @@ describe('월간 보고와 보고서 초안', () => {
     render(<App />)
     await u.click(tab('월간 보고'))
     await u.click(chat().getByRole('button', { name: '빼고 보고서 쓰기' }))
+    // 초안은 서식을 골라서 본다. 처음에는 지방보조금 실적보고서가 열리므로, 서식이 없는 월간 운영 실적 보고로 바꾼다
+    await u.click(screen.getByRole('tab', { name: /운영 실적 보고/ }))
     const side = within(screen.getByRole('region', { name: '확인할 곳' }))
     await u.click(side.getByRole('button', { name: '1번 고치기' }))
     const text = screen.getByRole('textbox', { name: '고칠 글' })
@@ -160,6 +164,10 @@ describe('월간 보고와 보고서 초안', () => {
     expect(chat().getByText('고쳐서 다시 모았어요')).toBeTruthy()
     expect(chat().getAllByText('287').length).toBeGreaterThan(0)
     await u.click(chat().getByRole('button', { name: '보고서 초안 써 줘' }))
+    // 기록이 바뀌면 어느 서식의 초안이든 확인을 끝낼 수 없다
+    expect(screen.getByText(/초안을 쓴 뒤에 10월 기록이 바뀌어/)).toBeTruthy()
+    expect(screen.getByRole('button', { name: '확인 완료' })).toHaveProperty('disabled', true)
+    await u.click(screen.getByRole('tab', { name: /운영 실적 보고/ }))
     expect(screen.getByText(/표의 숫자 7개가 지금 집계와 달라요/)).toBeTruthy()
     expect(screen.getByRole('button', { name: '확인 완료' })).toHaveProperty('disabled', true)
   })
@@ -236,7 +244,7 @@ describe('저장과 그림용 화면', () => {
     const a0 = shotState('ask')!
     expect(reducer(a0, { type: 'saveCheck' }).demo).toBe(a0.demo)
     const r0 = shotState('report')!
-    expect(reducer(r0, { type: 'finishReport' }).ui.report.done).toBe(false)
+    expect(reducer(r0, { type: 'finishReport' }).ui.report.finished).toEqual([])
   })
 })
 
@@ -258,45 +266,45 @@ describe('검토(11회차)에서 찾은 상태 문제', () => {
   })
 
   it('보고서를 확인한 뒤 10월 기록이 바뀌면 확인 완료를 무른다', () => {
-    let s = shotState('report')!
+    let s = shotState('report-monthly')!
     for (const spot of R.reviewSpots(DRAFT)) s = reducer(s, { type: 'decideSpot', id: spot.id, decision: spot.kind === 'memo' ? '넣기' : '확인' })
     s = reducer(s, { type: 'finishReport' })
-    expect(s.ui.report.done).toBe(true)
+    expect(s.ui.report.finished).toEqual(['monthly'])
     s = reducer(s, { type: 'startCheck', programId: 'P3', date: '2026-10-27' })
     for (const v of ['네, 끝났어요', '13명', '없어요']) s = reducer(s, { type: 'answer', value: v })
     s = reducer(s, { type: 'saveCheck' })
-    expect(s.ui.report.done).toBe(false)
+    expect(s.ui.report.finished).toEqual([])
     expect(s.ui.flash?.text).toContain('보고서 확인을 다시')
   })
 })
 
 describe('검토(12회차)에서 찾은 상태 문제', () => {
   it('보고서를 확인한 뒤 숫자가 같은 사유만 바뀌어도 확인 완료를 무른다', () => {
-    let s = shotState('report')!
+    let s = shotState('report-monthly')!
     for (const spot of R.reviewSpots(DRAFT)) s = reducer(s, { type: 'decideSpot', id: spot.id, decision: spot.kind === 'memo' ? '넣기' : '확인' })
     s = reducer(s, { type: 'finishReport' })
-    expect(s.ui.report.done).toBe(true)
+    expect(s.ui.report.finished).toEqual(['monthly'])
     s = reducer(s, { type: 'startCheck', programId: 'P4', date: '2026-10-08' })
     for (const v of ['못 했어요', '시설 사정']) s = reducer(s, { type: 'answer', value: v })
     s = reducer(s, { type: 'saveCheck' })
-    expect(s.ui.report.done).toBe(false)
+    expect(s.ui.report.finished).toEqual([])
   })
 })
 
 describe('검토(13회차)에서 찾은 상태 문제', () => {
   it('10월 기록이 바뀌면 미리 쓴 초안으로는 다시 확인 완료할 수 없다', () => {
-    let s = shotState('report')!
+    let s = shotState('report-monthly')!
     for (const spot of R.reviewSpots(DRAFT)) s = reducer(s, { type: 'decideSpot', id: spot.id, decision: spot.kind === 'memo' ? '넣기' : '확인' })
     s = reducer(s, { type: 'finishReport' })
-    expect(s.ui.report.done).toBe(true)
+    expect(s.ui.report.finished).toEqual(['monthly'])
     s = reducer(s, { type: 'startCheck', programId: 'P4', date: '2026-10-08' })
     for (const v of ['못 했어요', '공휴일·행사']) s = reducer(s, { type: 'answer', value: v })
     s = reducer(s, { type: 'saveCheck' })
-    expect(s.ui.report).toMatchObject({ done: false, decisions: {} })
+    expect(s.ui.report).toMatchObject({ finished: [], decisions: {} })
     expect(reportStatus(s)).toMatchObject({ stale: true, ready: false })
     for (const spot of R.reviewSpots(DRAFT)) s = reducer(s, { type: 'decideSpot', id: spot.id, decision: spot.kind === 'memo' ? '넣기' : '확인' })
     s = reducer(s, { type: 'finishReport' })
-    expect(s.ui.report.done).toBe(false)
+    expect(s.ui.report.finished).toEqual([])
   })
 })
 

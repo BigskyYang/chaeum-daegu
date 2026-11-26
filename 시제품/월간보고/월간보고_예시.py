@@ -26,6 +26,9 @@ FACILITY = "평리들마을 커뮤니티센터(시연용 예시)"
 PROGRAMS = [  # (이름, 구분, 시간). 화면 시제품(app/src/model.ts)의 PROGRAMS와 같다
     ("모나카 만들기 체험", "단체 체험", "10:00–11:00"), ("찹쌀떡 만들기 체험", "단체 체험", "14:00–15:30"),
     ("젓가락 받침 만들기", "단체 체험", "10:00–11:30"), ("어르신 제과 모임", "주민 정기", "16:00–17:00")]
+# 프로그램이 어느 사업으로 열리는가(사업 구분). 보고서는 사업마다 따로 내므로 일정에 미리 붙여 둔다. 화면 시제품(app/src/model.ts)의 PROGRAMS와 같다
+PROJECT = {"모나카 만들기 체험": "자체사업", "찹쌀떡 만들기 체험": "자체사업",
+           "젓가락 받침 만들기": "문화재단 생활문화 지원사업", "어르신 제과 모임": "구청 마을공동체 지원사업"}
 # 팀이 정한 한 달 기록. (날짜, 프로그램, 단체, 예약 인원, 참석 인원, 메모). 참석이 None이면 인원을 적지 않은 기록(확인 대기)이다.
 # 단체 체험은 센터가 연결한 단체가 예약하고 온다. 주민 정기 모임은 예약 없이 매주 목요일에 모인다.
 ROWS = [
@@ -69,7 +72,7 @@ def make():
         assert dt.date.fromisoformat(date).month == MONTH[1] and name in kind and (group != "") == (kind[name] == "단체 체험")
         rows.append({"날짜": date, "시간": time[name], "프로그램": name, "구분": kind[name], "단체": group, "예약": "" if booked is None else booked,
                      "상태": "휴강" if came == "휴강" else "진행", "참석": came if isinstance(came, int) else "",
-                     "확인 필요": "예" if came is None else "", "메모": "참석 인원을 적지 않음" if came is None else memo})
+                     "확인 필요": "예" if came is None else "", "메모": "참석 인원을 적지 않음" if came is None else memo, "사업": PROJECT[name]})
     with open(os.path.join(HERE, F_REC), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()

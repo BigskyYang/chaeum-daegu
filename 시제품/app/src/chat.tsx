@@ -16,12 +16,12 @@ export function Thread({ children }: { children: ReactNode }) {
   )
 }
 
-/** 똑똑의 말(말풍선 없이 글로) */
+/** 채움의 말(말풍선 없이 글로) */
 export function Bot({ children }: { children: ReactNode }) {
   return (
     <div className="turn bot">
       <span className="avatar" aria-hidden="true">
-        똑
+        채
       </span>
       <div className="body">{children}</div>
     </div>
@@ -73,7 +73,7 @@ export function Composer({ id, placeholder, onSend, onMic }: { id: string; place
       }}
     >
       <label htmlFor={id} className="sr">
-        똑똑에게 남기기
+        채움에게 남기기
       </label>
       <input id={id} value={text} onChange={(e) => setText(e.target.value)} placeholder={placeholder} maxLength={200} autoComplete="off" />
       <button type="button" className="round" aria-label="말로 남기기" onClick={onMic}>

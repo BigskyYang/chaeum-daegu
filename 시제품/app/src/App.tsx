@@ -3,7 +3,7 @@ import { Booking } from './Booking'
 import * as M from './model'
 import { Month } from './Month'
 import { Planner } from './Planner'
-import { useStore } from './store'
+import { FORMS, useStore } from './store'
 import type { Action, AppState } from './store'
 import { Today } from './Today'
 import { Icon, Toast } from './ui'
@@ -49,7 +49,7 @@ function recent(state: AppState, dispatch: Dispatch<Action>): Item[] {
   }
   for (const r of demo.journal) if (r.date >= '2026-11-01' && r.date <= M.TODAY && r.status !== '확인 필요') done.push({ key: r.id, label: `${r.program} · ${shortDate(r.date)}`, date: r.date })
   done.sort((a, b) => b.date.localeCompare(a.date))
-  const report: Item = { key: 'report', label: `${Number(M.REPORT_MONTH.slice(5))}월 운영 실적 보고서`, active: ui.tab === 1, onPick: () => dispatch({ type: 'tab', tab: 1 }) }
+  const report: Item = { key: 'report', label: `${Number(M.REPORT_MONTH.slice(5))}월 보고서 초안`, active: ui.tab === 1, onPick: () => dispatch({ type: 'tab', tab: 1 }) }
   return [...todo, report, ...done].slice(0, 7)
 }
 
@@ -63,7 +63,7 @@ export default function App() {
     demo.requests.filter((r) => r.status === '담당자 확인 대기' || r.status === '조건 협의 중').length,
     demo.bookings.filter((b) => b.status === '승인 대기').length,
   ]
-  const reportLeft = !ui.report.done
+  const reportLeft = ui.report.finished.length < FORMS.length
   const startNew = () => {
     dispatch({ type: 'tab', tab: 0 })
     window.setTimeout(() => document.getElementById('say')?.focus(), 0)
@@ -73,9 +73,9 @@ export default function App() {
       <aside className="side">
         <div className="brand">
           <span className="logo" aria-hidden="true">
-            똑
+            채
           </span>
-          <strong>똑똑</strong>
+          <strong>채움</strong>
         </div>
         <button type="button" className="navbtn" onClick={startNew}>
           <Icon name="pen" size={20} />

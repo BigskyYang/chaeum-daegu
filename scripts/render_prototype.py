@@ -29,22 +29,29 @@ APP = os.path.join(PROTO, "app")
 HTML = os.path.join(PROTO, "화면_시제품.html")
 SHOTS = os.path.join(PROTO, "화면")
 BROWSERS = [r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe", r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
-            r"C:\Program Files\Google\Chrome\Application\chrome.exe"]
-# 제안서의 그림 4 (파일 이름, 화면 상태, 창 너비, 창 높이). 여러 화면의 부품을 한 판에 늘어놓고 아래쪽 빈 여백을 잘라 낸다(너비 1200).
+            r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"]
+# 제안서의 그림 4 (파일 이름, 화면 상태, 창 너비, 창 높이). 위는 휴대폰에서 묻고 답하는 장면(문자 → 질문 → 기록), 가운데는 사업별 집계, 아래는 서식을 골라 초안을 확인하는 장면이다.
+# 파일 이름은 제안서 스크립트(render_proposal.py, render_hwpx.py)가 쓰고 있어 그대로 둔다. 여러 화면의 부품을 한 판에 늘어놓고 아래쪽 빈 여백을 잘라 낸다(너비 1200).
 # 창을 너무 높게 잡으면 머리 없는 브라우저가 그림을 저장하지 못해, 판마다 넉넉한 높이를 따로 정했다. 둘을 이은 것이 '화면_주요장면.png'다.
-BOARD_SHOTS = [("화면_주요장면_위(묻기·기록·집계).png", "board&rows=top", 1232, 1600), ("화면_주요장면_아래(보고서초안).png", "board&rows=bottom", 1232, 1600)]
+BOARD_SHOTS = [("화면_주요장면_위(묻기·기록·집계).png", "board&rows=top", 1232, 1600), ("화면_주요장면_가운데(사업별집계).png", "board&rows=middle", 1232, 1000),
+               ("화면_주요장면_아래(보고서초안).png", "board&rows=bottom", 1232, 1800)]
 BOARD_ALL = "화면_주요장면.png"
 # 화면 전체 (파일 이름, 화면 상태). 서류 일은 PC에서 하므로 PC 창 크기(1440×960) 그대로 찍는다.
 SCREEN_SHOTS = [("화면1_오늘기록_질문.png", "ask"), ("화면2_오늘기록_확인.png", "confirm"), ("화면3_월간보고.png", "month"), ("화면4_보고서초안확인.png", "report"),
                 ("화면5_빈시간활용.png", "planner"), ("화면6_협의요청.png", "request"), ("화면7_단체예약.png", "booking")]
 SCREEN = (1440, 960)
+# 묻고 답하는 일은 휴대폰에서 한다. 같은 화면을 휴대폰 크기(390×844)로도 찍는다.
+PHONE_SHOTS = [("휴대폰1_질문.png", "ask"), ("휴대폰2_확인.png", "confirm"), ("휴대폰3_사업별집계.png", "month")]
+PHONE = (390, 844)
+FORMS = os.path.join(PROTO, "서식별초안")  # 서식을 고르면 나오는 초안(서식_목록.json과 초안 글)
 
 
 def load(*parts):
     return json.load(open(os.path.join(*parts), encoding="utf-8"))
 
 
-def build_data():
+def build_evidence():
     d, en = load(OUT, "stats_diagnosis.json"), load(OUT, "stats_enrollment.json")
     # 기관까지 걸어서 가는 거리(m). 범위는 반올림하지 않은 거리로 판정한다(걸어서 30분 = 2,000m)
     dist = {r["기관"]: float(r["보행거리_m"]) for r in csv.DictReader(open(os.path.join(PROC, "venues.csv"), encoding="utf-8-sig")) if r["보행거리_m"]}
@@ -77,9 +84,21 @@ def build_data():
     assert ev["주말성인"]["걸어서분"] > 20 and all(x["걸어서분"] > 20 for x in w30["목록"])
     assert w30["도서관수"] == 2 and w30["강좌수"] == 2 and w30["찬강좌수"] == 1, "걸어서 30분 안 도서관 두 곳의 주말 성인 강좌가 '한 곳은 찼고 한 곳은 자리가 남았다'는 문구의 전제"
     assert k30["도서관수"] >= 2 and k30["신청"] <= k30["정원"]
+    return ev
+
+
+def build_data():
+    out = os.path.join(APP, "src", "data.json")
+    if os.path.exists(os.path.join(PROC, "venues.csv")):
+        ev = build_evidence()
+    else:
+        # 조사 원자료(data/processed)는 저장소에 올리지 않는다. 없으면 추천 근거는 data.json에 있던 값을 그대로 두고 기록과 초안만 다시 만든다.
+        ev = load(out)["evidence"]
+        print("주의: data/processed/venues.csv 가 없어 추천 근거(evidence)는 data.json의 값을 그대로 둔다")
     with open(os.path.join(MONTHLY, "월간보고_예시_기록.csv"), encoding="utf-8-sig", newline="") as f:
         records = list(csv.DictReader(f))
-    assert {"날짜", "시간", "프로그램", "구분", "단체", "예약", "상태", "참석", "확인 필요", "메모"} <= set(records[0])
+    assert {"날짜", "시간", "프로그램", "구분", "단체", "예약", "상태", "참석", "확인 필요", "메모", "사업"} <= set(records[0])
+    assert all(r["사업"] for r in records), "기록마다 사업 구분이 있어야 한다"
     # 보고서 초안 확인 화면에 띄우는 초안: 언어모델이 집계와 지침만 보고 쓴 것(시제품/월간보고/월간보고_예시.py check로 대조함)
     draft = open(os.path.join(MONTHLY, "월간보고_초안_예시.md"), encoding="utf-8").read()
     chk = load(MONTHLY, "월간보고_예시_대조.json")
@@ -87,9 +106,15 @@ def build_data():
     sha = lambda name: hashlib.sha256(open(os.path.join(MONTHLY, name), "rb").read()).hexdigest()
     assert chk.get("모두 맞음") is True, "초안 대조가 맞지 않는다. 월간보고_예시.py check부터 볼 것"
     assert chk.get("대조한 파일") == {n: sha(n) for n in ("월간보고_초안_예시.md", "월간보고_예시_집계.json")}, "대조 뒤에 초안이나 집계가 바뀌었다. 월간보고_예시.py check를 다시 할 것"
-    out = os.path.join(APP, "src", "data.json")
-    json.dump({"evidence": ev, "records": records, "report": {"month": "2026-10", "draft": draft}}, open(out, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
-    print("저장: %s (예시 기록 %d줄, 보고서 초안 %d자)" % (os.path.relpath(out, ROOT), len(records), len(draft)))
+    # 서식을 고르면 나오는 초안. 언어모델이 같은 집계로 실제 서식의 활동 칸을 채운 것이다(시제품/서식별초안/읽어보기.md).
+    # 숫자는 화면이 뜰 때 코드가 집계와 대조하고, 처음 기록으로 어긋남이 없는지는 app/src/forms.test.ts가 검사한다.
+    forms = []
+    for f in load(FORMS, "서식_목록.json"):
+        text = open(os.path.join(FORMS, f["파일"]), encoding="utf-8").read().replace("\r\n", "\n")
+        assert f["대상 사업"] == "전체 사업" or any(r["사업"] == f["대상 사업"] for r in records), "서식의 대상 사업이 기록에 없다: " + f["대상 사업"]
+        forms.append({"id": f["id"], "name": f["이름"], "to": f["받는 곳"], "project": f["대상 사업"], "basis": f["근거 서식"], "draft": text})
+    json.dump({"evidence": ev, "records": records, "report": {"month": "2026-10", "draft": draft, "forms": forms}}, open(out, "w", encoding="utf-8", newline="\n"), ensure_ascii=False, indent=1)
+    print("저장: %s (예시 기록 %d줄, 보고서 초안 %d자, 서식별 초안 %d종)" % (os.path.relpath(out, ROOT), len(records), len(draft), len(forms)))
     return ev
 
 
@@ -155,6 +180,17 @@ def capture():
         out = os.path.join(SHOTS, name)
         screenshot(browser, pathlib.Path(HTML).as_uri() + "?shot=" + shot, out, *SCREEN)
         print("저장: %s %s" % (os.path.relpath(out, ROOT), Image.open(out).size))
+    # 머리 없는 브라우저는 창을 500px보다 좁히지 못한다. 휴대폰 너비의 틀(iframe) 안에 화면을 띄워 찍고 그 부분만 잘라 낸다(배율 2)
+    wrap = os.path.join(tempfile.mkdtemp(prefix="chaeum_phone_"), "phone.html")
+    for name, shot in PHONE_SHOTS:
+        out = os.path.join(SHOTS, name)
+        with open(wrap, "w", encoding="utf-8") as f:
+            f.write('<!doctype html><meta charset="utf-8"><body style="margin:0;background:#fff"><iframe src="%s?shot=%s" style="border:0;display:block;width:%dpx;height:%dpx"></iframe>'
+                    % (pathlib.Path(HTML).as_uri(), shot, PHONE[0], PHONE[1]))
+        screenshot(browser, pathlib.Path(wrap).as_uri(), out, 600, PHONE[1])
+        Image.open(out).convert("RGB").crop((0, 0, PHONE[0] * 2, PHONE[1] * 2)).save(out)
+        print("저장: %s %s" % (os.path.relpath(out, ROOT), Image.open(out).size))
+    shutil.rmtree(os.path.dirname(wrap), ignore_errors=True)
 
 
 if __name__ == "__main__":

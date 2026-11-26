@@ -1639,3 +1639,259 @@ table.grid {
     padding: 24px 16px;
   }
 }
+
+/* ---------------------------------------------------------------- 서식 고르기 */
+
+.formpick {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px 0 24px;
+  overflow-x: auto;
+}
+
+.formtab {
+  flex: none;
+  min-height: 52px;
+  padding: 6px 16px;
+  border: 1px solid var(--ctl);
+  border-radius: 14px;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  text-align: left;
+}
+
+.formtab strong {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.formtab span {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.formtab:hover {
+  background: var(--hover);
+}
+
+.formtab.on {
+  border: 1.5px solid var(--ink);
+  background: var(--bubble);
+}
+
+/* 초안이 기록에 없어 채우지 못한 칸 */
+.needmark {
+  background: var(--amber-chip);
+  color: var(--amber-ink);
+  border-radius: 6px;
+  padding: 1px 6px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.paper mark .needmark {
+  background: transparent;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------- 그림용: 휴대폰 틀 */
+
+.phone {
+  width: 100%;
+  max-width: 348px;
+  margin: 0 auto;
+  border: 9px solid #1c1c1e;
+  border-radius: 38px;
+  background: #fff;
+  overflow: hidden;
+  font-size: 15px;
+}
+
+.phonebar {
+  height: 34px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.phonebar .notch {
+  width: 84px;
+  height: 20px;
+  border-radius: 10px;
+  background: #1c1c1e;
+}
+
+.phonebody {
+  min-height: 548px;
+  padding: 10px 14px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.board .phone .thread {
+  flex: none;
+  padding: 0;
+}
+
+/* 표에서 글이 들어간 칸은 왼쪽으로 맞춘다 */
+.grid .txt {
+  text-align: left;
+}
+
+.board .phone .chip {
+  font-size: 15px;
+}
+
+.board .phone .preview {
+  margin: 0;
+}
+
+.sms {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.smsfrom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line-2);
+  font-size: 14px;
+}
+
+.sms .stamp {
+  margin: 0;
+  text-align: center;
+}
+
+.smsbubble {
+  align-self: flex-start;
+  max-width: 88%;
+  padding: 12px 14px;
+  border-radius: 18px 18px 18px 6px;
+  background: var(--bubble);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  line-height: 1.5;
+}
+
+.smslink {
+  color: #0b57d0;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.smsnote {
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+.monthcols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  padding: 20px 24px 24px;
+}
+
+.monthcols > div {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* ---------------------------------------------------------------- 휴대폰 크기 화면 */
+/* 묻고 답하는 일은 휴대폰에서 한다. 메뉴는 위쪽 한 줄로 줄이고 대화가 화면을 다 쓴다 */
+
+@media (max-width: 760px) {
+  .side {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    padding: 8px 10px 6px;
+    gap: 4px;
+    border-bottom: 1px solid var(--line);
+    overflow: visible;
+  }
+
+  .brand {
+    padding: 2px 6px 4px;
+  }
+
+  .brand strong {
+    font-size: 17px;
+  }
+
+  .logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+
+  .side > .navbtn {
+    display: none;
+  }
+
+  .side nav {
+    flex-direction: row;
+    gap: 4px;
+    overflow-x: auto;
+  }
+
+  .side nav .navbtn {
+    flex: 1 0 auto;
+    width: auto;
+    min-height: 40px;
+    padding: 0 10px;
+    gap: 4px;
+    justify-content: center;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+
+  .side nav .navbtn svg {
+    display: none;
+  }
+
+  .side nav .navbtn .grow {
+    flex: none;
+  }
+
+  .top {
+    height: 48px;
+    padding: 0 16px;
+  }
+
+  .top h1 {
+    font-size: 16px;
+  }
+
+  .formpick {
+    padding: 10px 16px 0;
+  }
+
+  .doctool {
+    padding: 8px 16px;
+  }
+
+  .monthcols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
