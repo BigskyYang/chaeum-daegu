@@ -28,7 +28,7 @@ export interface FormDraft {
  */
 export const FORMS: FormDraft[] = [
   ...data.report.forms.map((f): FormDraft => ({ id: f.id, name: f.name, to: f.to, project: f.project, basis: f.basis, kind: 'form', blocks: R.parseDraft(f.draft, f.id + '-') })),
-  { id: 'monthly', name: '운영 실적 보고', to: '구청', project: '전체 사업', basis: '정해진 서식 없음', kind: 'free', blocks: R.parseDraft(data.report.draft) },
+  { id: 'monthly', name: '운영 실적 보고', to: '구청', project: R.ALL_PROJECTS, basis: '정해진 서식 없음', kind: 'free', blocks: R.parseDraft(data.report.draft) },
 ]
 export const formOf = (id: string): FormDraft => FORMS.find((f) => f.id === id) ?? FORMS[0]
 /** 서식이 없는 월간 운영 실적 보고의 초안 */
@@ -160,8 +160,8 @@ function say(state: AppState, text: string): AppState {
 export function reportStatus(state: AppState, formId = state.ui.report.form) {
   const form = formOf(formId)
   const s = M.summary(state.demo, M.REPORT_MONTH)
-  // 서식이 없는 월간 보고는 표를 칸마다 맞추고, 서식별 초안은 글과 표에 나온 횟수·인원이 집계에 있는 값인지 본다
-  const cmp = form.kind === 'free' ? R.compareDraft(form.blocks, s) : R.checkNumbers(form.blocks, s)
+  // 서식이 없는 월간 보고는 표를 칸마다 맞추고, 서식별 초안은 글과 표에 나온 횟수·인원을 그 자리의 사업·프로그램·날짜 값과 견준다
+  const cmp = form.kind === 'free' ? R.compareDraft(form.blocks, s) : R.checkNumbers(form.blocks, s, form.project)
   const spots = form.kind === 'free' ? R.reviewSpots(form.blocks) : R.formSpots(form.blocks)
   const left = spots.filter((x) => !state.ui.report.decisions[x.id])
   // 초안은 처음 10월 기록으로 쓴 것이다. 기록이 조금이라도 바뀌면(사유·메모 포함) 이 초안으로는 확인을 끝낼 수 없다

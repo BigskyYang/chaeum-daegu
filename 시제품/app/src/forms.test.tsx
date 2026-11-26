@@ -6,6 +6,7 @@ import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
+import data from './data.json'
 import * as M from './model'
 import * as R from './report'
 import { FORMS, SEED, formOf, reducer, reportStatus, shotState } from './store'
@@ -54,13 +55,14 @@ describe('서식별 초안', () => {
     expect(new Set(ids).size).toBe(ids.length)
   })
 
-  it('처음 기록으로는 세 초안에 나온 횟수·인원이 모두 집계에 있는 값이다', () => {
+  it('처음 기록으로는 세 초안에 나온 횟수·인원이 모두 그 자리의 사업·프로그램·날짜 값과 같다', () => {
     const s = october()
-    for (const f of forms) {
-      const r = R.checkNumbers(f.blocks, s)
-      expect([f.id, r.wrong]).toEqual([f.id, []])
-      expect(r.checked).toBeGreaterThan(5)
-    }
+    expect(forms.map((f) => [f.id, R.checkNumbers(f.blocks, s, f.project).wrong])).toEqual([
+      ['subsidy', []],
+      ['culture', []],
+      ['coop', []],
+    ])
+    expect(forms.map((f) => R.checkNumbers(f.blocks, s, f.project).checked)).toEqual([8, 10, 19])
   })
 
   it('집계에 없는 수를 적으면 잡아낸다', () => {
@@ -68,6 +70,86 @@ describe('서식별 초안', () => {
     const r = R.checkNumbers(R.parseDraft(md, 'x-'), october())
     expect(r.checked).toBe(2)
     expect(r.wrong.map((w) => w.got)).toEqual(['5회', '37명'])
+  })
+
+  describe('집계 어딘가에 있는 수라도 자리가 다르면 잡아낸다', () => {
+    const raw = (id: string) => data.report.forms.find((f) => f.id === id)!.draft
+    /** 원래 초안에서 글 한 곳을 바꾼 뒤 대조해 틀렸다고 나온 수 */
+    const caught = (id: string, edits: [string, string][]) => {
+      let md = raw(id)
+      for (const [from, to] of edits) {
+        expect(md.includes(from)).toBe(true)
+        md = md.replace(from, to)
+      }
+      return R.checkNumbers(R.parseDraft(md, 'x-'), october(), formOf(id).project).wrong.map((w) => w.got)
+    }
+
+    it('두 사업의 횟수·인원을 맞바꾼 표', () => {
+      expect(
+        caught('coop', [
+          ['모나카 만들기 체험(공유부엌) | 10회 | 180명 |', '모나카 만들기 체험(공유부엌) | 4회 | 58명 |'],
+          ['젓가락 받침 만들기(문화강좌실) | 4회 | 58명 |', '젓가락 받침 만들기(문화강좌실) | 10회 | 180명 |'],
+        ]),
+      ).toEqual(['4회', '58명', '10회', '180명'])
+    })
+
+    it('다른 사업의 합계를 적은 문장', () => {
+      expect(caught('subsidy', [['어르신 제과 모임 4회 진행, 참석 연인원 36명', '어르신 제과 모임 10회 진행, 참석 연인원 58명']])).toEqual(['10회', '58명'])
+    })
+
+    it('날짜별 참석 인원을 다른 날의 인원으로 적은 표', () => {
+      const md = raw('subsidy').replace('공유부엌) | 9명 |', '공유부엌) | 10명 |').replace('공유부엌) | 8명 |', '공유부엌) | 9명 |')
+      const r = R.checkNumbers(R.parseDraft(md, 'x-'), october(), formOf('subsidy').project)
+      expect(r.wrong.map((w) => [w.got, w.want])).toEqual([
+        ['10명', 9],
+        ['9명', 8],
+      ])
+    })
+
+    it('휴강한 날을 진행한 것처럼 표에 넣음', () => {
+      expect(caught('subsidy', [['| 10월 15일(목)', '| 10월 8일(목) | 어르신 제과 모임 진행(16:00–17:00, 공유부엌) | 9명 |\n| 10월 15일(목)']])).toEqual(['9명'])
+    })
+
+    it('인원을 모르는 날에 예약 인원을 참석으로 적음. 예약이라고 적은 수는 예약 인원과 견준다', () => {
+      const row = '| 10월 24일(토) 10:00–11:30 | 문화강좌실 | 젓가락 받침 만들기 · ○○가족센터 | 14명 |'
+      expect(caught('culture', [[row, row + '\n| 10월 27일(화) 10:00–11:30 | 문화강좌실 | 젓가락 받침 만들기 · ○○복지관 | 15명 |']])).toEqual(['15명'])
+      expect(caught('culture', [['○○복지관(예약 15명)', '○○복지관(예약 14명)']])).toEqual(['14명'])
+    })
+
+    it('사업 이름을 줄여 적은 문장에서도 그 사업의 값과 견준다', () => {
+      expect(caught('coop', [['자체사업 180명, 구청 지원사업 36명, 문화재단 지원사업 58명', '자체사업 58명, 구청 지원사업 36명, 문화재단 지원사업 180명']])).toEqual(['58명', '180명'])
+    })
+
+    it('이름이 없는 줄은 서식의 대상 사업 값과 견준다', () => {
+      const blocks = R.parseDraft('- 참여인원: 58명\n- 총 활동 횟수는 4회, 소속단체는 4곳임.\n', 'x-')
+      expect(R.checkNumbers(blocks, october(), formOf('culture').project).wrong).toEqual([])
+      expect(R.checkNumbers(blocks, october(), R.ALL_PROJECTS).wrong.map((w) => [w.got, w.want])).toEqual([
+        ['58명', 274],
+        ['4회', 18],
+        ['4곳', 11],
+      ])
+    })
+
+    it('프로그램 여럿을 합쳐 적은 수는 합친 값과 견준다', () => {
+      const ok = R.parseDraft('- 찹쌀떡 만들기 체험과 모나카 만들기 체험을 합쳐 10회, 180명이 참여했고 방문 단체는 9곳임.\n', 'x-')
+      expect(R.checkNumbers(ok, october())).toEqual({ checked: 3, wrong: [] })
+      const bad = R.parseDraft('- 찹쌀떡 만들기 체험과 모나카 만들기 체험을 합쳐 11회, 180명이 참여함.\n', 'x-')
+      expect(R.checkNumbers(bad, october()).wrong.map((w) => w.got)).toEqual(['11회'])
+    })
+
+    it('회당 평균과 소수', () => {
+      const ok = R.parseDraft('- 모나카 만들기 체험 6회(112명), 회당 평균 18.7명.\n- 어르신 제과 모임 4회, 1회당 9명꼴.\n', 'x-')
+      expect(R.checkNumbers(ok, october())).toEqual({ checked: 5, wrong: [] })
+      const bad = R.parseDraft('- 모나카 만들기 체험 6회(112명), 회당 평균 18.5명.\n', 'x-')
+      expect(R.checkNumbers(bad, october()).wrong.map((w) => [w.got, w.want])).toEqual([['18.5명', 18.7]])
+    })
+
+    it('휴강 횟수와 확인 대기 건수', () => {
+      const ok = R.parseDraft('- 어르신 제과 모임은 4회 진행, 휴강 1회.\n- 젓가락 받침 만들기 확인 대기 1건.\n', 'x-')
+      expect(R.checkNumbers(ok, october())).toEqual({ checked: 3, wrong: [] })
+      const bad = R.parseDraft('- 어르신 제과 모임은 4회 진행, 휴강 2회.\n', 'x-')
+      expect(R.checkNumbers(bad, october()).wrong.map((w) => [w.got, w.want])).toEqual([['2회', 1]])
+    })
   })
 
   it("확인할 곳은 초안이 '[확인 필요: …]'로 남긴 문단이다", () => {
