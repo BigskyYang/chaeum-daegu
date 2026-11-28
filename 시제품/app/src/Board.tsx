@@ -54,11 +54,11 @@ function Sms() {
       <div className="smsbubble">
         <p>
           [채움] {s.program.name}
-          {s.group ? ` (${s.group})` : ''} 기록을 남겨 주세요. 질문은 두 개예요.
+          {s.group ? ` (${s.group})` : ''} 기록을 남겨 주세요.
         </p>
         <span className="smslink">눌러서 답하기 ›</span>
       </div>
-      <p className="smsnote">예시 화면 · 문자 발송은 아직 연결하지 않았어요</p>
+      <p className="smsnote">예시 화면</p>
     </div>
   )
 }
