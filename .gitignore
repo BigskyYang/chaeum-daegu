@@ -14,9 +14,8 @@ __pycache__/
 시제품/app/node_modules/
 시제품/app/dist/
 
-# codex 검토 실행 때 생기는 것(scripts/codex_review.sh)
-reviews/*/bundle/
-reviews/*/log_r*.txt
+# 작업 과정 기록(외부 AI 검토 로그 등) - 저장소에 올리지 않음. 제출본 태그(v1.0-submission)에 남아 있음
+reviews/
 
 # 팀 한글 양식(개인정보·서명) 등
 *.hwp
